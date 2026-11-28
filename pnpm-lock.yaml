@@ -200,8 +200,8 @@ importers:
         specifier: '=8.0.0'
         version: 8.0.0
       nodemailer:
-        specifier: '=10.5.0'
-        version: 10.5.0
+        specifier: '=10.6.1'
+        version: 10.6.1
       playwright:
         specifier: '=1.64.1'
         version: 1.64.1
@@ -937,8 +937,8 @@ packages:
     resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
     engines: {node: ^18 || ^20 || >= 21}
 
-  nodemailer@10.5.0:
-    resolution: {integrity: sha512-L/w/HH5MqpzMDuZD7fQdt/+KqymuvrpaApaIjAH2XA3ILePwlcvXCVVvP75xVrXCEt2ggK2marrrHHFB5Qu0kA==}
+  nodemailer@10.6.1:
+    resolution: {integrity: sha512-d7kfFfS/tR4Aca+SBvRaQ+MXKNv7d2JiRe5TxaRcFT/kYMh4GGPnW9aKksTIEvyEbA7d/7HYWE4YPDEHxzJj/g==}
     engines: {node: '>=20.0.0'}
 
   one-time@1.0.0:
@@ -1609,7 +1609,7 @@ snapshots:
 
   node-addon-api@8.9.2: {}
 
-  nodemailer@10.5.0: {}
+  nodemailer@10.6.1: {}
 
   one-time@1.0.0:
     dependencies:
