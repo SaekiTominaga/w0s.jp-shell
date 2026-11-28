@@ -209,8 +209,8 @@ importers:
         specifier: '=2.18.2'
         version: 2.18.2
       ts-ics:
-        specifier: '=2.4.8'
-        version: 2.4.8
+        specifier: '=2.4.9'
+        version: 2.4.9
       whatwg-mimetype:
         specifier: '=5.0.0'
         version: 5.0.0
@@ -1076,8 +1076,8 @@ packages:
     resolution: {integrity: sha512-5OX1tzOjxWEgsr/YEUWSuPrQ00deKLh6D7OTWcvNHm12/7QPyRh8SYpyWvA4IZv8H/+GQWQEh/kwo95Q9OVW1A==}
     engines: {node: '>=14.0.0'}
 
-  ts-ics@2.4.8:
-    resolution: {integrity: sha512-FFDECAyhZNuuKj59tOQvmLTihomchqNLx/PNUV1DqDxdIKHhhcIHUGkp+kkY2VX5Wi8vGQUL+DUqy3mJXOhkog==}
+  ts-ics@2.4.9:
+    resolution: {integrity: sha512-TVQROj0f2J8ZbonxQnUeIFeWt3evAoX6ZABryLUCWLOrIycGdba/csEJC4tRjqaATUcwGybymFnQEY4fxPI2qA==}
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
@@ -1757,7 +1757,7 @@ snapshots:
 
   ts-custom-error@3.3.1: {}
 
-  ts-ics@2.4.8:
+  ts-ics@2.4.9:
     dependencies:
       '@standard-schema/spec': 1.1.0
 
