@@ -38,7 +38,7 @@
 		"oxfmt": "=0.78.0",
 		"oxlint": "=1.94.0",
 		"oxlint-plugin-safely-storage": "=1.0.2",
-		"oxlint-tsgolint": "=7.0.2007",
+		"oxlint-tsgolint": "=7.0.2009",
 		"typescript": "=7.0.2"
 	},
 	"packageManager": "pnpm@12.16.1"
