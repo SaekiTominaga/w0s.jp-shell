@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@atproto/api':
-        specifier: '=0.32.0'
-        version: 0.32.0
+        specifier: '=0.32.9'
+        version: 0.32.9
       '@w0s/env-value-type':
         specifier: '=2.0.2'
         version: 2.0.2
@@ -263,8 +263,8 @@ importers:
 
 packages:
 
-  '@atproto/api@0.32.0':
-    resolution: {integrity: sha512-2wsISZ1Gkh38aN9LLnlJXREbqkDyrMxKaaei2poTZRE75aZ068xRkSGRY7aczfKr7Gz6Vvz5ZPIAzHLrtNYeHA==}
+  '@atproto/api@0.32.9':
+    resolution: {integrity: sha512-7kdYOJTKPowCE3Kti+5hwhR1NA8NNrE2Twr3EmQotAKtr1pAezA5st8OO/byGlSw9vL/bNq7uKSxK59ubSxDJg==}
     engines: {node: '>=22'}
 
   '@atproto/common-web@0.5.20':
@@ -1139,7 +1139,7 @@ packages:
 
 snapshots:
 
-  '@atproto/api@0.32.0':
+  '@atproto/api@0.32.9':
     dependencies:
       '@atproto/common-web': 0.5.20
       '@atproto/lexicon': 0.7.22
