@@ -9,6 +9,12 @@ export default defineConfig({
 	},
 	overrides: [
 		{
+			files: ['node/src/logger.ts'],
+			rules: {
+				'typescript/no-unsafe-class-instance-assignment': 'off',
+			},
+		},
+		{
 			files: ['node/src/db/**/*.ts'],
 			rules: {
 				'unicorn/no-null': 'off',

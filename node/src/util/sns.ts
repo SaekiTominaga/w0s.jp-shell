@@ -123,6 +123,7 @@ const postBluesky = async (
 			max: 300,
 		}),
 	});
+	// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 	await richText.detectFacets(agent);
 
 	const postedStatus = await agent.post({

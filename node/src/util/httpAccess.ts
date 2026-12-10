@@ -5,7 +5,7 @@ class HTTPResponseError extends Error {
 	readonly #status: number;
 
 	/**
-	 * @param status HTTP status code
+	 * @param status - HTTP status code
 	 */
 	constructor(status: number) {
 		super();
