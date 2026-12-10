@@ -16,7 +16,7 @@ export default class Notice {
 	/**
 	 * 通知データを追加する
 	 *
-	 * @param data 通知データ
+	 * @param data - 通知データ
 	 */
 	add(data: string): void {
 		this.#data.push(data);

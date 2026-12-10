@@ -26,7 +26,7 @@ export default class ProcessTime {
 	/**
 	 * 整形する
 	 *
-	 * @param time 秒数
+	 * @param time - 秒数
 	 *
 	 * @returns 整形された文字列
 	 */
