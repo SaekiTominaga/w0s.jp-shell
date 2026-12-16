@@ -71,14 +71,14 @@ const isClosed = async (context: Readonly<Context>, calendarPath: string): Promi
 		let start: Date | undefined;
 		let end: Date | undefined;
 
-		const matchGroup1 = /^((?<year>[0-9]{4})年)?(?<month>[0-9]{1,2})月(?<day>[0-9]{1,2})日（.曜日）$/u.exec(date)?.groups;
+		const matchGroup1 = /^((?<year>[0-9]{4})年)?(?<month>[0-9]{1,2})月(?<day>[0-9]{1,2})日（.曜日(・祝日)?）$/u.exec(date)?.groups;
 		if (matchGroup1 !== undefined) {
 			start = new Date(Number(matchGroup1['year'] ?? nowYear), Number(matchGroup1['month']) - 1, Number(matchGroup1['day']));
 			end = start;
 		}
 
 		const matchGroup2 =
-			/^((?<startYear>[0-9]{4})年)?(?<startMonth>[0-9]{1,2})月(?<startDay>[0-9]{1,2})日（.曜日）から((?<endYear>[0-9]{4})年)?(?<endMonth>[0-9]{1,2})月(?<endDay>[0-9]{1,2})日（.曜日）まで$/u.exec(
+			/^((?<startYear>[0-9]{4})年)?(?<startMonth>[0-9]{1,2})月(?<startDay>[0-9]{1,2})日（.曜日(・祝日)?）から((?<endYear>[0-9]{4})年)?(?<endMonth>[0-9]{1,2})月(?<endDay>[0-9]{1,2})日（.曜日(・祝日)?）まで$/u.exec(
 				date,
 			)?.groups;
 		if (matchGroup2 !== undefined) {
@@ -87,7 +87,7 @@ const isClosed = async (context: Readonly<Context>, calendarPath: string): Promi
 		}
 
 		const matchGroup3 =
-			/^((?<startYear>[0-9]{4})年)?(?<startMonth>[0-9]{1,2})月(?<startDay>[0-9]{1,2})日（.曜日）、((?<endYear>[0-9]{4})年)?(?<endMonth>[0-9]{1,2})月(?<endDay>[0-9]{1,2})日（.曜日）$/u.exec(
+			/^((?<startYear>[0-9]{4})年)?(?<startMonth>[0-9]{1,2})月(?<startDay>[0-9]{1,2})日（.曜日(・祝日)?）、((?<endYear>[0-9]{4})年)?(?<endMonth>[0-9]{1,2})月(?<endDay>[0-9]{1,2})日（.曜日(・祝日)?）$/u.exec(
 				date,
 			)?.groups;
 		if (matchGroup3 !== undefined) {
