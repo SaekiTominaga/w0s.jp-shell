@@ -79,7 +79,7 @@ const snsFormatHtml = (html: string | undefined): string | undefined => {
 };
 
 const mastodon = async (
-	event: Readonly<{ summary: string; date: string; description: string | undefined; location: string | undefined }>,
+	event: Readonly<{ summary: string | undefined; date: string; description: string | undefined; location: string | undefined }>,
 	later?: string,
 ): Promise<MastodonStatus> => {
 	const message = (
@@ -106,7 +106,7 @@ const mastodon = async (
 
 const bluesky = async (
 	event: Readonly<{
-		summary: string;
+		summary: string | undefined;
 		date: string;
 		description: string | undefined;
 		location: string | undefined;
@@ -180,7 +180,7 @@ const exec = async (context: Readonly<Context>): Promise<void> => {
 
 	/* 削除されたイベントを整理 */
 	{
-		const allUids = new Set(allEvents.map((event) => event.uid));
+		const allUids = new Set(allEvents.map((event) => event.uid.value));
 		const diffUids = savedUids.filter((savedUid) => !allUids.has(savedUid)); // DB 側にのみ存在するイベントの UID
 		logger.debug(`削除されたイベント: ${String(diffUids.length)}件`);
 
@@ -192,14 +192,14 @@ const exec = async (context: Readonly<Context>): Promise<void> => {
 
 	/* イベントの新規登録 */
 	{
-		const targetEvents = allEvents.filter((event) => !savedUids.includes(event.uid)); // DB に保存されていないイベントデータ
+		const targetEvents = allEvents.filter((event) => !savedUids.includes(event.uid.value)); // DB に保存されていないイベントデータ
 		logger.debug(`新着イベント: ${String(targetEvents.length)}件`);
 
 		/* 新しく登録されたイベントを DB に保存 */
 		const dbInsertResult = await dao.insertKumeta(
 			targetEvents.map((event) => ({
-				uid: event.uid,
-				summary: event.summary,
+				uid: event.uid.value,
+				summary: event.summary?.value ?? '', // TODO: ts-ics@3.0.0 で summary がオプションになったための暫定対応、本質的には DB 構造を変更する必要がある
 				start: event.start.date,
 				end: event.end?.date,
 			})),
@@ -214,16 +214,16 @@ const exec = async (context: Readonly<Context>): Promise<void> => {
 				.filter((event) => dayjs(event.start.date).isAfter(dayjs().subtract(3, 'day'))) // 指定時間以上前のイベントは投稿しない
 				.map(async (event): Promise<void> => {
 					const postData = {
-						summary: event.summary,
+						summary: event.summary?.value,
 						date: snsFormatDate(event.start, event.end),
-						description: snsFormatHtml(event.description),
-						location: event.location,
+						description: snsFormatHtml(event.description?.value),
+						location: event.location?.value,
 					};
 
 					const [mastodonResult, blueskyResult] = await Promise.all([mastodon(postData), bluesky(postData)]);
 
-					logger.info(`Mastodon 投稿: ${event.summary} <${mastodonResult.url ?? mastodonResult.uri}>`);
-					logger.info(`Bluesky 投稿: ${event.summary} <${blueskyResult.uri}>`);
+					logger.info(`Mastodon 投稿: ${event.summary?.value} <${mastodonResult.url ?? mastodonResult.uri}>`);
+					logger.info(`Bluesky 投稿: ${event.summary?.value} <${blueskyResult.uri}>`);
 				}),
 		);
 	}
@@ -235,27 +235,27 @@ const exec = async (context: Readonly<Context>): Promise<void> => {
 
 		const postedEvents = await Promise.all(
 			allEvents
-				.filter((event) => targetUids.has(event.uid) && dayjs(event.start.date).isBefore(dayjs().add(1, 'hour'))) // 現在時刻から指定時間以内に始まるイベントのみを対象とする
+				.filter((event) => targetUids.has(event.uid.value) && dayjs(event.start.date).isBefore(dayjs().add(1, 'hour'))) // 現在時刻から指定時間以内に始まるイベントのみを対象とする
 				.map(async (event): Promise<IcsEvent> => {
 					const postData = {
-						summary: event.summary,
+						summary: event.summary?.value,
 						date: snsFormatDate(event.start, event.end),
-						description: snsFormatHtml(event.description),
-						location: event.location,
+						description: snsFormatHtml(event.description?.value),
+						location: event.location?.value,
 					};
 
 					const later = dayjs(event.start.date).fromNow(); // 現在時刻からイベント開始までの相対時間
 
 					const [mastodonResult, blueskyResult] = await Promise.all([mastodon(postData, later), bluesky(postData, later)]);
 
-					logger.info(`Mastodon 投稿: ${event.summary} <${mastodonResult.url ?? mastodonResult.uri}>`);
-					logger.info(`Bluesky 投稿: ${event.summary} <${blueskyResult.uri}>`);
+					logger.info(`Mastodon 投稿: ${event.summary?.value} <${mastodonResult.url ?? mastodonResult.uri}>`);
+					logger.info(`Bluesky 投稿: ${event.summary?.value} <${blueskyResult.uri}>`);
 
 					return event;
 				}),
 		);
 
-		const dbUpdateResult = await dao.updateKumetaReminder(postedEvents.map((event) => event.uid));
+		const dbUpdateResult = await dao.updateKumetaReminder(postedEvents.map((event) => event.uid.value));
 		if (dbUpdateResult !== undefined) {
 			logger.info(`DB のリマインダーフラグ変更: ${String(dbUpdateResult.numUpdatedRows)}件`);
 		}
