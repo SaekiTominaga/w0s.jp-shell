@@ -20,7 +20,7 @@
 		"masto": "=8.0.1",
 		"nodemailer": "=11.4.0",
 		"playwright": "=1.66.1",
-		"sanitize-html": "=2.18.2",
+		"sanitize-html": "=2.19.0",
 		"ts-ics": "=3.0.0",
 		"whatwg-mimetype": "=5.0.0",
 		"winston": "=3.19.0",
